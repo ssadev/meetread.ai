@@ -239,6 +239,9 @@ class MeetBot:
         if platform.system() != "Linux":
             LOGGER.info("pyvirtualdisplay is only used on Linux; using the local display")
             return
+        if os.environ.get("DISPLAY"):
+            LOGGER.info("Using pre-configured display: %s", os.environ["DISPLAY"])
+            return
         try:
             from pyvirtualdisplay import Display
         except ImportError:
@@ -451,16 +454,16 @@ class MeetBot:
         self._prepare_prejoin_screen(logger)
         joined = self._click_first(
             [
-                'button[aria-label*="Join now" i]',
                 'button[aria-label*="Ask to join" i]',
                 'button[aria-label*="Request to join" i]',
-                'button[jsname="Qx7uuf"]',
-                '//span[contains(text(), "Join now")]/ancestor::button',
                 '//span[contains(text(), "Ask to join")]/ancestor::button',
                 '//span[contains(text(), "Request to join")]/ancestor::button',
-                '//button[contains(., "Join now")]',
                 '//button[contains(., "Ask to join")]',
                 '//button[contains(., "Request to join")]',
+                'button[aria-label*="Join now" i]',
+                'button[jsname="Qx7uuf"]',
+                '//span[contains(text(), "Join now")]/ancestor::button',
+                '//button[contains(., "Join now")]',
             ],
             timeout=30,
         )

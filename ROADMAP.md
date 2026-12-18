@@ -22,6 +22,7 @@ The current implementation joins Google Meet calls from Calendar, records routed
 - [x] Block bot camera/microphone permissions and disable pre-join mic/camera controls.
 - [x] Detect Meet lobby and wait for host admission up to `LOBBY_WAIT_MINUTES`; return `not_admitted` on timeout.
 - [x] Record routed system audio to WAV and optional MP3.
+- [ ] Record meeting video (screen capture of Google Meet) alongside audio for full meeting replay.
 - [x] Capture Google Meet live captions from the browser DOM.
 - [x] Write per-meeting metadata, logs, audio, live transcript, final transcript JSON, and final transcript text.
 - [x] Detect explicit meeting end/removal states from Meet DOM text.
@@ -113,6 +114,7 @@ The current implementation joins Google Meet calls from Calendar, records routed
 ## Product Experience
 
 - [ ] Build a web dashboard to browse meetings, recordings, transcripts, summaries, action items, and email delivery status.
+- [ ] Add video playback with synchronized transcript, speaker highlighting, and click-to-seek timestamps.
 - [ ] Add playback with transcript syncing and click-to-seek timestamps.
 - [ ] Add editable transcripts and human correction workflow.
 - [ ] Add editable summaries and action-item correction workflow.

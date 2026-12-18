@@ -1,0 +1,24 @@
+services:
+  meet-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    platform: linux/amd64
+    env_file:
+      - path: .env.docker
+        required: false
+    environment:
+      GOOGLE_CREDENTIALS_PATH: /app/secrets/credentials.json
+      GOOGLE_TOKEN_PATH: /app/secrets/token.json
+      DISPLAY: ":1"
+      CHROME_HEADLESS: "false"
+      # VNC_PASSWORD: "secret"   # uncomment to require a VNC password
+    ports:
+      - "5900:5900"
+      - "6080:6080"
+    shm_size: "2gb"
+    volumes:
+      - ./meetings:/app/meetings
+      - ./state:/app/state
+      - ./credentials.json:/app/secrets/credentials.json:ro
+      - ./token.json:/app/secrets/token.json
